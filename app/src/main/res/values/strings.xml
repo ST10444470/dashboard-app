@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Glow9</string>
+    <string name="title_dashboard">Dashboard</string>
+    <string name="title_tracker">Tracking</string>
+    <string name="title_tools">Tools</string>
+    <string name="title_discovery">Discovery</string>
+    <string name="btn_log_symptom">Log Symptom</string>
+    <string name="btn_kick_counter">Kick Counter</string>
+    <string name="btn_contraction_timer">Contraction Timer</string>
+    <string name="btn_cycle_tracker">Cycle Tracker</string>
+    <string name="title_medical_aid">Medical Aid</string>
+    <string name="label_medical_aid_provider">Provider</string>
+    <string name="label_medical_aid_number">Member Number</string>
+    <string name="label_medical_aid_plan">Plan</string>
+    <string name="btn_vaccination_tracker">Vaccination Tracker</string>
+    <string name="title_vaccination_tracker">Vaccination Tracker</string>
+    <string name="tier_free">Free Tier</string>
+    <string name="tier_premium">Premium</string>
+    <string name="tier_vip">VIP</string>
+</resources>

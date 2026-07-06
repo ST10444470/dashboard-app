@@ -1,0 +1,149 @@
+CREATE TABLE UserProfile (
+    id INTEGER PRIMARY KEY NOT NULL,
+    fullName TEXT NOT NULL,
+    email TEXT NOT NULL,
+    province TEXT NOT NULL,
+    maternityStatus TEXT NOT NULL,
+    dueDate TEXT,
+    lastPeriodDate TEXT,
+    tier TEXT NOT NULL DEFAULT 'FREE',
+    medicalAidProvider TEXT,
+    medicalAidNumber TEXT,
+    medicalAidPlan TEXT
+);
+
+insertUser:
+INSERT OR REPLACE INTO UserProfile(id, fullName, email, province, maternityStatus, dueDate, lastPeriodDate, tier, medicalAidProvider, medicalAidNumber, medicalAidPlan)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+-- Cycle Tracking
+CREATE TABLE CycleLog (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    startDate TEXT NOT NULL,
+    endDate TEXT,
+    notes TEXT
+);
+
+insertCycle:
+INSERT INTO CycleLog(startDate, endDate, notes)
+VALUES (?, ?, ?);
+
+getCycles:
+SELECT * FROM CycleLog ORDER BY startDate DESC;
+
+getUser:
+SELECT * FROM UserProfile LIMIT 1;
+
+deleteUser:
+DELETE FROM UserProfile;
+
+-- Tracking Tables
+CREATE TABLE SymptomLog (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    symptomName TEXT NOT NULL,
+    intensity INTEGER NOT NULL, -- 1 to 5
+    notes TEXT,
+    timestamp INTEGER NOT NULL -- Unix timestamp
+);
+
+insertSymptom:
+INSERT INTO SymptomLog(symptomName, intensity, notes, timestamp)
+VALUES (?, ?, ?, ?);
+
+getSymptoms:
+SELECT * FROM SymptomLog ORDER BY timestamp DESC;
+
+-- Kick Counter
+CREATE TABLE KickLog (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    sessionStart INTEGER NOT NULL,
+    sessionEnd INTEGER,
+    kickCount INTEGER NOT NULL DEFAULT 0,
+    durationMinutes INTEGER
+);
+
+startKickSession:
+INSERT INTO KickLog(sessionStart, kickCount)
+VALUES (?, 0);
+
+updateKickCount:
+UPDATE KickLog SET kickCount = kickCount + 1, sessionEnd = ?, durationMinutes = ? WHERE id = ?;
+
+getLatestKicks:
+SELECT * FROM KickLog ORDER BY sessionStart DESC LIMIT 10;
+
+-- Contraction Timer
+CREATE TABLE ContractionLog (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    startTime INTEGER NOT NULL,
+    endTime INTEGER NOT NULL,
+    durationSeconds INTEGER NOT NULL,
+    intervalSeconds INTEGER -- Interval since last contraction
+);
+
+insertContraction:
+INSERT INTO ContractionLog(startTime, endTime, durationSeconds, intervalSeconds)
+VALUES (?, ?, ?, ?);
+
+getContractions:
+SELECT * FROM ContractionLog ORDER BY startTime DESC;
+
+-- Vaccination Tracker
+CREATE TABLE VaccinationLog (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    vaccineName TEXT NOT NULL,
+    dueDate TEXT NOT NULL,
+    administeredDate TEXT,
+    status TEXT NOT NULL DEFAULT 'PENDING', -- PENDING, COMPLETED, OVERDUE
+    notes TEXT
+);
+
+insertVaccination:
+INSERT INTO VaccinationLog(vaccineName, dueDate, administeredDate, status, notes)
+VALUES (?, ?, ?, ?, ?);
+
+getVaccinations:
+SELECT * FROM VaccinationLog ORDER BY dueDate ASC;
+
+updateVaccinationStatus:
+UPDATE VaccinationLog SET status = ?, administeredDate = ? WHERE id = ?;
+
+-- Pharmacy & Medicine
+CREATE TABLE PrescriptionLog (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    medicineName TEXT NOT NULL,
+    dosage TEXT,
+    frequency TEXT,
+    remainingDoses INTEGER,
+    prescribedBy TEXT,
+    imageUrl TEXT, -- For prescription photo
+    reminderTime TEXT, -- HH:mm format
+    status TEXT NOT NULL DEFAULT 'ACTIVE' -- ACTIVE, COMPLETED, ARCHIVED
+);
+
+insertPrescription:
+INSERT INTO PrescriptionLog(medicineName, dosage, frequency, remainingDoses, prescribedBy, imageUrl, reminderTime, status)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+getPrescriptions:
+SELECT * FROM PrescriptionLog WHERE status = 'ACTIVE';
+
+deletePrescription:
+DELETE FROM PrescriptionLog WHERE id = ?;
+
+-- Vitals Tracking
+CREATE TABLE VitalLog (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    type TEXT NOT NULL, -- BP, WEIGHT, TEMPERATURE, GLUCOSE
+    value1 REAL NOT NULL, -- Systolic or Value
+    value2 REAL, -- Diastolic or null
+    unit TEXT NOT NULL,
+    timestamp INTEGER NOT NULL
+);
+
+insertVital:
+INSERT INTO VitalLog(type, value1, value2, unit, timestamp)
+VALUES (?, ?, ?, ?, ?);
+
+getLatestVitals:
+SELECT * FROM VitalLog ORDER BY timestamp DESC LIMIT 20;

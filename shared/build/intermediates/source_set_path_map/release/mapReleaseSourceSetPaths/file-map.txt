@@ -1,0 +1,11 @@
+com.example.glow9.shared-sqlite-framework-2.4.0-0 C:\Users\thape\.gradle\caches\8.10.2\transforms\03596597d3b7d9bf9cbc0f45d5539819\transformed\sqlite-framework-2.4.0\res
+com.example.glow9.shared-sqlite-2.4.0-1 C:\Users\thape\.gradle\caches\8.10.2\transforms\326b0ce4bc5d68ffdac874fae7f3a483\transformed\sqlite-2.4.0\res
+com.example.glow9.shared-pngs-2 C:\Users\thape\AndroidStudioProjects\Glow9\shared\build\generated\res\pngs\release
+com.example.glow9.shared-resValues-3 C:\Users\thape\AndroidStudioProjects\Glow9\shared\build\generated\res\resValues\release
+com.example.glow9.shared-mergeReleaseResources-4 C:\Users\thape\AndroidStudioProjects\Glow9\shared\build\intermediates\incremental\release\mergeReleaseResources\merged.dir
+com.example.glow9.shared-mergeReleaseResources-5 C:\Users\thape\AndroidStudioProjects\Glow9\shared\build\intermediates\incremental\release\mergeReleaseResources\stripped.dir
+com.example.glow9.shared-release-6 C:\Users\thape\AndroidStudioProjects\Glow9\shared\build\intermediates\merged_res\release\mergeReleaseResources
+com.example.glow9.shared-androidMain-7 C:\Users\thape\AndroidStudioProjects\Glow9\shared\src\androidMain\res
+com.example.glow9.shared-androidRelease-8 C:\Users\thape\AndroidStudioProjects\Glow9\shared\src\androidRelease\res
+com.example.glow9.shared-main-9 C:\Users\thape\AndroidStudioProjects\Glow9\shared\src\main\res
+com.example.glow9.shared-release-10 C:\Users\thape\AndroidStudioProjects\Glow9\shared\src\release\res
